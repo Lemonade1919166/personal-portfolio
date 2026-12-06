@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西门美月匈XD | 个人数字空间</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+SC:wght@500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F2F2F0',
+                        cream: '#F7F5E8',
+                        ink: '#111111',
+                        popPink: '#FF4D94',
+                        popBlue: '#2D7FF9',
+                        popGreen: '#2CE67B',
+                        popYellow: '#FFE033',
+                        popPurple: '#C8A2FF',
+                        popLightBlue: '#CBE0FF'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', '"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F2F2F0;
+            color: #111111;
+            font-family: 'Noto Sans SC', sans-serif;
+            background-image: radial-gradient(#d5d5d0 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow-x: hidden;
+        }
+
+        /* Neo-Brutalist Core Borders & Hard Shadows */
+        .nb-border {
+            border: 3px solid #111111;
+        }
+        .nb-border-2 {
+            border: 2px solid #111111;
+        }
+        .nb-shadow {
+            box-shadow: 5px 5px 0px #111111;
+        }
+        .nb-shadow-sm {
+            box-shadow: 3px 3px 0px #111111;
+        }
+        .nb-shadow-lg {
+            box-shadow: 8px 8px 0px #111111;
+        }
+        .nb-pill-shadow {
+            box-shadow: 0px 5px 0px #111111;
+        }
+
+        /* Colored Offset Shadows for Timeline Cards */
+        .nb-shadow-pink {
+            box-shadow: 4px 5px 0px #FF4D94, 4px 5px 0px 2px #111111;
+        }
+        .nb-shadow-blue {
+            box-shadow: 4px 5px 0px #2D7FF9, 4px 5px 0px 2px #111111;
+        }
+        .nb-shadow-green {
+            box-shadow: 4px 5px 0px #2CE67B, 4px 5px 0px 2px #111111;
+        }
+        .nb-shadow-yellow {
+            box-shadow: 4px 5px 0px #FFE033, 4px 5px 0px 2px #111111;
+        }
+
+        /* Interactive Button Push Effect */
+        .nb-btn {
+            transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.12s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .nb-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #111111;
+        }
+        .nb-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px #111111;
+        }
+
+        .nb-card-hover {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .nb-card-hover:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px #111111;
+        }
+
+        /* Graph Paper Canvas for Timeline */
+        .graph-paper {
+            background-color: #FFFFFF;
+            background-image: 
+                linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Tab Active Pill Box */
+        .nav-item {
+            transition: all 0.15s ease;
+        }
+        .nav-item.active {
+            background-color: #FFFFFF;
+            border: 2.5px solid #111111;
+            box-shadow: 3px 3px 0px #111111;
+            font-weight: 900;
+            transform: translateY(-1px);
+        }
+
+        /* Smooth Fade In */
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(10px) scale(0.99); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .tab-panel {
+            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2F2F0;
+            border-left: 2px solid #111111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #111111;
+            border: 2px solid #F2F2F0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-popPink selection:text-white">
+
+    <!-- ==================== FLOATING PILL NAVIGATION BAR ==================== -->
+    <header class="sticky top-4 z-40 px-3 sm:px-6 pt-2">
+        <nav class="max-w-3xl mx-auto bg-white nb-border rounded-full nb-pill-shadow px-3 sm:px-6 py-2.5 flex items-center justify-between gap-1 sm:gap-2">
+            <!-- Left Spacer on Desktop for visual balance -->
+            <div class="hidden md:flex items-center gap-1.5 pl-1">
+                <span class="w-3 h-3 rounded-full bg-popPink nb-border-2"></span>
+                <span class="w-3 h-3 rounded-full bg-popYellow nb-border-2"></span>
+                <span class="w-3 h-3 rounded-full bg-popGreen nb-border-2"></span>
+            </div>
+
+            <!-- 5 Required Navigation Tabs -->
+            <div class="flex items-center justify-center flex-wrap gap-1 sm:gap-2 text-xs sm:text-sm font-bold text-ink">
+                <button onclick="switchTab('home')" id="btn-home" class="nav-item active px-3 sm:px-4 py-1.5 rounded-md cursor-pointer">
+                    首页
+                </button>
+                <button onclick="switchTab('about')" id="btn-about" class="nav-item px-3 sm:px-4 py-1.5 rounded-md border-2 border-transparent hover:bg-paper cursor-pointer">
+                    关于我
+                </button>
+                <button onclick="switchTab('experience')" id="btn-experience" class="nav-item px-3 sm:px-4 py-1.5 rounded-md border-2 border-transparent hover:bg-paper cursor-pointer">
+                    我的工作经历
+                </button>
+                <button onclick="switchTab('works')" id="btn-works" class="nav-item px-3 sm:px-4 py-1.5 rounded-md border-2 border-transparent hover:bg-paper cursor-pointer">
+                    我的个人作品
+                </button>
+                <button onclick="switchTab('accounts')" id="btn-accounts" class="nav-item px-3 sm:px-4 py-1.5 rounded-md border-2 border-transparent hover:bg-paper cursor-pointer">
+                    我的账号
+                </button>
+            </div>
+
+            <!-- Right Mail Icon Button -->
+            <button onclick="openContactModal()" title="给我发消息" class="w-9 h-9 rounded-full hover:bg-popYellow nb-border-2 border-transparent hover:border-ink flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <path d="M3 7l9 6 9-6"></path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1">
+
+        <!-- ================================================================
+             TAB 1: 首页 (HOME)
+        ================================================================= -->
+        <section id="tab-home" class="tab-panel space-y-16">
+            <!-- Hero Two-Column Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-2 sm:pt-6">
+                <!-- Left Typography & Bio -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="space-y-3 sm:space-y-4 font-black tracking-tight text-4xl sm:text-5xl md:text-[54px] leading-[1.18]">
+                        <div>我是</div>
+                        <div>
+                            <span class="inline-block bg-popPink text-ink nb-border nb-shadow-sm px-4 py-1 -rotate-1">
+                                西门美月匈XD
+                            </span><span>，</span>
+                        </div>
+                        <div class="font-sans tracking-tight text-3xl sm:text-5xl">
+                            A Product Manager,
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                            <span>练习时长</span>
+                            <span class="inline-block bg-popBlue text-white nb-border nb-shadow-sm px-4 py-1 rotate-1">
+                                两年半
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Monospace Quirky Bio -->
+                    <div class="font-mono text-xs sm:text-sm md:text-[15px] text-ink/90 space-y-1.5 pt-2 leading-relaxed font-medium">
+                        <p>Bilibili Creator | Digital Writer | Hyperactive Otaku</p>
+                        <p>toB PM by day, Vibe Coder by night. &nbsp;<span class="font-bold bg-white px-1.5 py-0.5 nb-border-2">_[ ō_ō ]_</span></p>
+                        <p class="font-extrabold tracking-wide pt-0.5">A PASSIONATE FOOOOOL !!!</p>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <button onclick="switchTab('about')" class="nb-btn bg-ink text-white nb-border nb-shadow px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M5 20c0-4 3-7 7-7s7 3 7 7"></path>
+                            </svg>
+                            <span>More about me</span>
+                        </button>
+                        <button onclick="switchTab('works')" class="nb-btn bg-popYellow text-ink nb-border nb-shadow px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+                            <span>看看我的作品</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Comic Avatar Portrait Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-[360px] aspect-square bg-cream nb-border rounded-[32px] nb-shadow-lg p-4 flex items-center justify-center relative group hover:rotate-1 transition-transform duration-300">
+                        <!-- Top Right Mini Sticker -->
+                        <div class="absolute -top-4 -right-3 bg-popGreen nb-border-2 nb-shadow-sm px-3 py-1 rounded-full font-mono text-xs font-extrabold rotate-6 z-10">
+                            ONLINE · 营业中
+                        </div>
+
+                        <!-- Bespoke Comic Character SVG Portrait -->
+                        <svg viewBox="0 0 300 300" class="w-full h-full overflow-visible">
+                            <!-- Soft subtle backdrop circle -->
+                            <circle cx="150" cy="155" r="115" fill="#EFECE0" />
+                            
+                            <!-- Hair Back -->
+                            <path d="M78 135 C72 75, 110 42, 150 42 C190 42, 228 75, 222 135 C225 168, 215 190, 200 195 L100 195 C85 190, 75 168, 78 135 Z" fill="#18181B" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+
+                            <!-- Colorblock Jacket (Pink & Electric Blue matching screenshot) -->
+                            <path d="M62 285 C65 232, 95 212, 150 212 C205 212, 235 232, 238 285 Z" fill="#FF4D94" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+                            <!-- Blue Colorblock Panels on Jacket -->
+                            <path d="M98 242 L145 242 L145 285 L92 285 Z" fill="#2D7FF9" stroke="#111111" stroke-width="3.5"/>
+                            <path d="M155 242 L202 242 L208 285 L155 285 Z" fill="#2D7FF9" stroke="#111111" stroke-width="3.5"/>
+                            <!-- Jacket Center Zipper Line -->
+                            <line x1="150" y1="215" x2="150" y2="285" stroke="#111111" stroke-width="4"/>
+
+                            <!-- High Collar -->
+                            <path d="M110 198 L190 198 L198 228 L150 236 L102 228 Z" fill="#FF4D94" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+                            <circle cx="163" cy="213" r="4" fill="#FFE033" stroke="#111111" stroke-width="2.5"/>
+
+                            <!-- Neck -->
+                            <rect x="136" y="178" width="28" height="24" rx="6" fill="#FCD7B8" stroke="#111111" stroke-width="3.5"/>
+
+                            <!-- Face -->
+                            <path d="M104 122 C104 88, 196 88, 196 122 C196 164, 176 186, 150 186 C124 186, 104 164, 104 122 Z" fill="#FDE2CA" stroke="#111111" stroke-width="4"/>
+
+                            <!-- Ears -->
+                            <circle cx="101" cy="140" r="10" fill="#FDE2CA" stroke="#111111" stroke-width="3.5"/>
+                            <circle cx="199" cy="140" r="10" fill="#FDE2CA" stroke="#111111" stroke-width="3.5"/>
+
+                            <!-- Bangs / Front Hair -->
+                            <path d="M98 125 C100 72, 200 72, 202 125 C192 108, 178 102, 168 116 C158 98, 142 98, 132 116 C122 102, 108 108, 98 125 Z" fill="#18181B" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+
+                            <!-- Blush Cheeks -->
+                            <ellipse cx="120" cy="152" rx="8" ry="4.5" fill="#FF85A1" opacity="0.75"/>
+                            <ellipse cx="180" cy="152" rx="8" ry="4.5" fill="#FF85A1" opacity="0.75"/>
+
+                            <!-- Eyes -->
+                            <circle cx="130" cy="136" r="4.5" fill="#111111"/>
+                            <circle cx="170" cy="136" r="4.5" fill="#111111"/>
+                            <circle cx="131.5" cy="134.5" r="1.5" fill="#FFFFFF"/>
+                            <circle cx="171.5" cy="134.5" r="1.5" fill="#FFFFFF"/>
+
+                            <!-- Round Glasses -->
+                            <circle cx="129" cy="137" r="17" fill="rgba(255,255,255,0.18)" stroke="#111111" stroke-width="3.2"/>
+                            <circle cx="171" cy="137" r="17" fill="rgba(255,255,255,0.18)" stroke="#111111" stroke-width="3.2"/>
+                            <path d="M146 136 Q150 133 154 136" fill="none" stroke="#111111" stroke-width="3.2"/>
+                            <line x1="103" y1="134" x2="112" y2="136" stroke="#111111" stroke-width="3"/>
+                            <line x1="188" y1="136" x2="197" y2="134" stroke="#111111" stroke-width="3"/>
+
+                            <!-- Big Friendly Smile -->
+                            <path d="M137 159 Q150 173 163 159 Z" fill="#FFFFFF" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Home Quick Preview: 近日生活 | RECENT UPDATES -->
+            <div class="pt-6 space-y-6">
+                <div class="flex items-center justify-between flex-wrap gap-3">
+                    <div class="inline-block bg-popPink nb-border nb-shadow-sm px-5 py-2 -rotate-1">
+                        <h2 class="font-black text-base sm:text-lg tracking-wide">
+                            近日生活 <span class="font-mono font-bold mx-1">|</span> <span class="font-mono">RECENT UPDATES</span>
+                        </h2>
+                    </div>
+                    <span class="font-mono text-xs font-bold bg-white nb-border-2 px-3 py-1 rounded-full">
+                        ✦ 持续折腾中...
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Card 1 -->
+                    <div class="bg-white nb-border nb-shadow rounded-2xl p-5 nb-card-hover space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-lg bg-popBlue text-white nb-border-2 flex items-center justify-center font-bold">📖</span>
+                            <span class="font-black text-base">最近在读</span>
+                        </div>
+                        <p class="font-bold text-sm text-ink">《启示录：打造用户喜爱的产品》</p>
+                        <p class="text-xs text-ink/70 leading-relaxed">
+                            重新翻看产品发现与迭代方法论，顺便整理了一套适合独立开发者的精益验证清单。
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white nb-border nb-shadow rounded-2xl p-5 nb-card-hover space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-lg bg-popPink text-white nb-border-2 flex items-center justify-center font-bold">📺</span>
+                            <span class="font-black text-base">最近狂刷</span>
+                        </div>
+                        <p class="font-bold text-sm text-ink">独立开发者出海实录 & 科技播客</p>
+                        <p class="text-xs text-ink/70 leading-relaxed">
+                            沉迷研究各种小而美的 Vibe Coding 开源玩具，脑子里又攒了 10 个新点子。
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white nb-border nb-shadow rounded-2xl p-5 nb-card-hover space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-lg bg-popGreen text-ink nb-border-2 flex items-center justify-center font-bold">⚡</span>
+                            <span class="font-black text-base">最近感兴趣</span>
+                        </div>
+                        <p class="font-bold text-sm text-ink">AI Agent 工作流自动化与新粗野主义 UI</p>
+                        <p class="text-xs text-ink/70 leading-relaxed">
+                            用大模型帮自己写自动化剪辑脚本，把更多时间留给天马行空的创意表达！
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 2: 关于我 (ABOUT ME) - Matching Screenshots 10 & 11
+        ================================================================= -->
+        <section id="tab-about" class="tab-panel hidden space-y-12">
+            <!-- Top Intro + ID Card -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Story Text -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="space-y-2">
+                        <h1 class="text-4xl sm:text-5xl font-black tracking-tight">Welcome to</h1>
+                        <div class="inline-block bg-popBlue text-white nb-border nb-shadow-sm px-5 py-1.5 -rotate-1">
+                            <span class="text-3xl sm:text-4xl font-black tracking-wide">西门的世界！</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-sm sm:text-[15px] leading-7 font-medium text-ink/90 pt-2">
+                        <p>
+                            我出生于 2000 年 5 月，在浙江的一个小村镇长大。<br>
+                            家庭环境比较自由，家人都不会对我的选择做过多干涉。<br>
+                            这导致我在肆意生长的过程中，拥有了很多复杂的成分。<br>
+                            <span class="font-mono font-bold">Anyway</span>，欢迎来到西门的世界！
+                        </p>
+
+                        <p>
+                            我是一只 <span class="bg-popYellow px-1.5 py-0.5 nb-border-2 font-black">高精力死宅</span><br>
+                            对出去游山玩水无感，但精力异常旺盛，脑子里 idea 疯狂溢出。<br>
+                            现实中轻微社恐，但在网络上结交了一群素未谋面的电子好友！
+                        </p>
+
+                        <p>
+                            目前在一家 995 的 toB 软件公司做产品经理<br>
+                            同时也是一名 B站小 up 主<br>
+                            还佛系经营了一家生活灵感杂货小店（主打一个不被定义，折腾到底！）
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Comic ID CARD -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-[370px] bg-white nb-border rounded-3xl nb-shadow-lg overflow-visible relative">
+                        <!-- Overlapping Pink Smiley Badge -->
+                        <div class="absolute -top-6 -right-5 w-20 h-20 rounded-full bg-popPink nb-border nb-shadow-sm flex flex-col items-center justify-center rotate-12 z-20">
+                            <div class="w-8 h-8 rounded-full border-2 border-ink flex items-center justify-center font-black text-sm">
+                                ^_^
+                            </div>
+                            <span class="font-mono text-[8px] font-extrabold mt-0.5 tracking-tighter">XMMXOVO</span>
+                        </div>
+
+                        <!-- Green Header Strip -->
+                        <div class="bg-popGreen border-b-[3px] border-ink rounded-t-[21px] px-5 py-3.5">
+                            <div class="font-mono font-extrabold text-xl tracking-wider text-ink">ID CARD</div>
+                            <div class="font-mono text-[10px] font-bold tracking-widest text-ink/80">SHANGHAI JIAOTONG UNIVERSITY</div>
+                        </div>
+
+                        <!-- ID Card Body -->
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-12 gap-3.5 items-center">
+                                <!-- Left Mini Portrait + Birth/City Tags -->
+                                <div class="col-span-5 space-y-2">
+                                    <div class="aspect-[4/5] bg-cream nb-border-2 rounded-xl overflow-hidden flex items-center justify-center p-1">
+                                        <svg viewBox="0 0 200 220" class="w-full h-full">
+                                            <path d="M45 105 C42 55, 70 30, 100 30 C130 30, 158 55, 155 105 C158 130, 150 148, 138 152 L62 152 C50 148, 42 130, 45 105 Z" fill="#18181B" stroke="#111" stroke-width="3.5"/>
+                                            <path d="M35 215 C38 175, 60 160, 100 160 C140 160, 162 175, 165 215 Z" fill="#FF4D94" stroke="#111" stroke-width="3.5"/>
+                                            <rect x="65" y="182" width="70" height="33" fill="#2D7FF9" stroke="#111" stroke-width="3"/>
+                                            <path d="M66 95 C66 68, 134 68, 134 95 C134 126, 120 142, 100 142 C80 142, 66 126, 66 95 Z" fill="#FDE2CA" stroke="#111" stroke-width="3.5"/>
+                                            <path d="M62 96 C64 56, 136 56, 138 96 C130 84, 120 80, 112 90 C105 78, 95 78, 88 90 C80 80, 70 84, 62 96 Z" fill="#18181B" stroke="#111" stroke-width="3"/>
+                                            <circle cx="85" cy="105" r="12" fill="none" stroke="#111" stroke-width="2.8"/>
+                                            <circle cx="115" cy="105" r="12" fill="none" stroke="#111" stroke-width="2.8"/>
+                                            <line x1="97" y1="105" x2="103" y2="105" stroke="#111" stroke-width="2.8"/>
+                                            <circle cx="85" cy="105" r="3" fill="#111"/>
+                                            <circle cx="115" cy="105" r="3" fill="#111"/>
+                                            <path d="M91 122 Q100 131 109 122 Z" fill="#FFF" stroke="#111" stroke-width="2.5"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex gap-1.5">
+                                        <span class="flex-1 text-center bg-popBlue text-white font-mono text-[9px] font-bold py-0.5 nb-border-2 rounded">2000.05</span>
+                                        <span class="px-2 text-center bg-popPink text-white font-bold text-[9px] py-0.5 nb-border-2 rounded">浙江</span>
+                                    </div>
+                                </div>
+
+                                <!-- Right Stacked Info Boxes -->
+                                <div class="col-span-7 space-y-2.5">
+                                    <div class="bg-popYellow nb-border-2 nb-shadow-sm rounded-xl px-3 py-2">
+                                        <div class="font-mono text-[9px] font-extrabold text-ink/70">NAME</div>
+                                        <div class="font-black text-base">西门</div>
+                                    </div>
+                                    <div class="bg-popLightBlue nb-border-2 nb-shadow-sm rounded-xl px-3 py-2">
+                                        <div class="font-mono text-[9px] font-extrabold text-ink/70">MAJOR</div>
+                                        <div class="font-bold text-xs">电气工程及其自动化</div>
+                                    </div>
+                                    <div class="bg-popPurple nb-border-2 nb-shadow-sm rounded-xl px-3 py-2">
+                                        <div class="font-mono text-[9px] font-extrabold text-ink/70">JOB</div>
+                                        <div class="font-bold text-xs">toB 软件产品经理</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom ID Barcode + Official Seal -->
+                            <div class="pt-3 border-t-2 border-dashed border-ink/30 flex items-center justify-between">
+                                <div class="space-y-1">
+                                    <div class="font-mono text-[9px] font-bold text-ink/60">ID NO.</div>
+                                    <div class="font-mono text-xs font-extrabold tracking-wider">XM-20000508-OVO</div>
+                                    <!-- Barcode SVG -->
+                                    <svg class="h-6 w-36" viewBox="0 0 140 24">
+                                        <rect x="0" y="0" width="3" height="24" fill="#111"/>
+                                        <rect x="6" y="0" width="1.5" height="24" fill="#111"/>
+                                        <rect x="11" y="0" width="4" height="24" fill="#111"/>
+                                        <rect x="18" y="0" width="2" height="24" fill="#111"/>
+                                        <rect x="24" y="0" width="5" height="24" fill="#111"/>
+                                        <rect x="33" y="0" width="1.5" height="24" fill="#111"/>
+                                        <rect x="38" y="0" width="3" height="24" fill="#111"/>
+                                        <rect x="45" y="0" width="2" height="24" fill="#111"/>
+                                        <rect x="51" y="0" width="4" height="24" fill="#111"/>
+                                        <rect x="59" y="0" width="1.5" height="24" fill="#111"/>
+                                        <rect x="64" y="0" width="3.5" height="24" fill="#111"/>
+                                        <rect x="72" y="0" width="2" height="24" fill="#111"/>
+                                        <rect x="78" y="0" width="5" height="24" fill="#111"/>
+                                        <rect x="87" y="0" width="2" height="24" fill="#111"/>
+                                        <rect x="93" y="0" width="3" height="24" fill="#111"/>
+                                        <rect x="100" y="0" width="1.5" height="24" fill="#111"/>
+                                        <rect x="106" y="0" width="4" height="24" fill="#111"/>
+                                        <rect x="114" y="0" width="2" height="24" fill="#111"/>
+                                        <rect x="120" y="0" width="3" height="24" fill="#111"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Official VIBE Seal -->
+                                <div class="w-14 h-14 rounded-full bg-popPink nb-border-2 flex items-center justify-center p-1">
+                                    <div class="w-full h-full rounded-full bg-popGreen nb-border-2 flex flex-col items-center justify-center text-[8px] font-mono font-black leading-tight text-center">
+                                        <span>OFFICIAL</span>
+                                        <span>VIBE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yellow STATEMENT Banner (Screenshot 10) -->
+            <div class="pt-4 space-y-4">
+                <div class="relative max-w-3xl mx-auto">
+                    <!-- Top-left mini tab -->
+                    <div class="inline-block bg-white nb-border-2 px-3 py-0.5 font-mono text-[10px] font-extrabold tracking-widest -mb-1 ml-3 relative z-10">
+                        STATEMENT
+                    </div>
+                    <div class="bg-popYellow nb-border nb-shadow-lg px-6 py-6 sm:py-7 text-center">
+                        <p class="font-black text-xl sm:text-2xl md:text-[26px] tracking-tight text-ink">
+                            每一个大多数人看起来离经叛道的选择都让我很兴奋 <span class="font-mono font-normal">|</span>
+                        </p>
+                    </div>
+                </div>
+                <p class="text-center font-bold text-xs sm:text-sm text-ink/80 leading-relaxed">
+                    我正在朝着自己喜欢的方向前进！<br>
+                    不知道 3 年 5 年 10 年后的我会成为什么样的人，过上什么样的生活呢？
+                </p>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 3: 我的工作经历 (WORK EXPERIENCE) - Matching Screenshot 9
+        ================================================================= -->
+        <section id="tab-experience" class="tab-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="inline-block bg-ink text-white font-mono text-xs font-bold px-3 py-1 rounded-md mb-2">
+                        CAREER & TIMELINE
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-black tracking-tight">
+                        我的 <span class="inline-block bg-popYellow nb-border-2 px-3 py-0.5 -rotate-1">成长与工作轨迹</span>
+                    </h1>
+                </div>
+                <p class="font-mono text-xs text-ink/70 font-bold">CLICK CARDS TO VIEW HIGHLIGHTS</p>
+            </div>
+
+            <!-- Rounded Graph-Paper Frame Container -->
+            <div class="graph-paper nb-border rounded-[28px] nb-shadow-lg p-6 sm:p-10 relative overflow-hidden">
+                <!-- Central Vertical Dashed Spine -->
+                <div class="hidden md:block absolute left-1/2 top-10 bottom-10 -translate-x-1/2 border-l-[3px] border-dashed border-ink"></div>
+
+                <div class="space-y-8 md:space-y-10 relative">
+                    <!-- Timeline Item 1 (Right Side) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center relative">
+                        <div class="hidden md:block"></div>
+                        <!-- Target Node -->
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-white nb-border items-center justify-center z-10">
+                            <div class="w-2.5 h-2.5 rounded-full bg-ink"></div>
+                        </div>
+                        <div onclick="openDetailModal('2025.04 · 独立探索与副业实验', '开通投资与多维副业实验，探索创作者经济与 AI 独立工具变现闭环，保持对商业世界的敏锐度。', ['从 0 到 1 搭建个人数字产品矩阵', '用 AI 工具重构日常研究与数据追踪工作流'])" class="md:ml-10 bg-white nb-border nb-shadow-yellow rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer hover:-translate-y-1 transition-transform">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono font-extrabold text-sm">2025.04</span>
+                                    <span class="bg-ink text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded">里程碑</span>
+                                </div>
+                                <p class="font-bold text-sm sm:text-base">开通投资账户，开启多维副业实验！</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-popYellow nb-border-2 flex items-center justify-center shrink-0 text-xl">
+                                📈
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 (Right Side) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center relative">
+                        <div class="hidden md:block"></div>
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-white nb-border items-center justify-center z-10">
+                            <div class="w-2.5 h-2.5 rounded-full bg-ink"></div>
+                        </div>
+                        <div onclick="openDetailModal('2024.11 · 成为 B 站内容创作者', '发布第一条视频作品，记录产品经理日常、科技观察与生活吐槽，收获首批同频电子好友。', ['单条视频最高播放破 2.2 万，累计收获数千点赞', '建立个人内容选题库与高效脚本剪辑流程'])" class="md:ml-10 bg-white nb-border nb-shadow-pink rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer hover:-translate-y-1 transition-transform">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono font-extrabold text-sm">2024.11</span>
+                                    <span class="bg-ink text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded">自媒体</span>
+                                </div>
+                                <p class="font-bold text-sm sm:text-base">发布第一条视频，成为 B 站 UP 主</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-popPink text-white nb-border-2 flex items-center justify-center shrink-0 text-xl">
+                                📺
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3 (Right Side) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center relative">
+                        <div class="hidden md:block"></div>
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-white nb-border items-center justify-center z-10">
+                            <div class="w-2.5 h-2.5 rounded-full bg-ink"></div>
+                        </div>
+                        <div onclick="openDetailModal('2024.02 · 独立电商店铺主理人', '从零调研供应链、设计视觉包装与私域运营，体验完整的电商选品与用户增长链路。', ['完成选品定价、视觉详情页设计与客服体系搭建', '验证细分垂直人群的真实消费痛点'])" class="md:ml-10 bg-white nb-border nb-shadow-blue rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer hover:-translate-y-1 transition-transform">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono font-extrabold text-sm">2024.02</span>
+                                    <span class="bg-ink text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded">创业实践</span>
+                                </div>
+                                <p class="font-bold text-sm sm:text-base">创办一家垂直好物灵感杂货铺</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-popBlue text-white nb-border-2 flex items-center justify-center shrink-0 text-xl">
+                                🏪
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 4 (Left Side) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center relative">
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-white nb-border items-center justify-center z-10">
+                            <div class="w-2.5 h-2.5 rounded-full bg-ink"></div>
+                        </div>
+                        <div onclick="openDetailModal('2023.07 - 至今 · toB 软件产品经理', '负责企业级 BI 数据分析与智能工作流产品，主导需求调研、原型交互设计与跨部门落地。', ['主导 3 个核心数据看板与自助分析模块从 0 到 1 上线', '推动企业客户交付周期缩短 35%，核心功能留存率提升 28%', '引入 Vibe Coding 快速搭建高保真交互 Demo 验证方案'])" class="md:mr-10 bg-white nb-border nb-shadow-pink rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer hover:-translate-y-1 transition-transform">
+                            <div class="w-12 h-12 rounded-xl bg-popPink text-white nb-border-2 flex items-center justify-center shrink-0 text-xl">
+                                📊
+                            </div>
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="bg-ink text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded">核心工作</span>
+                                    <span class="font-mono font-extrabold text-sm">2023.07 - 至今</span>
+                                </div>
+                                <p class="font-bold text-sm sm:text-base">toB 软件产品经理 · BI 与智能数据方向</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:block"></div>
+                    </div>
+
+                    <!-- Timeline Item 5 (Left Side) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center relative">
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-white nb-border items-center justify-center z-10">
+                            <div class="w-2.5 h-2.5 rounded-full bg-ink"></div>
+                        </div>
+                        <div onclick="openDetailModal('2023.06 · 本科毕业', '毕业于上海交通大学电气工程及其自动化专业，工科背景赋予了严谨的系统建模与逻辑拆解能力。', ['掌握系统工程思维与数据分析基础', '校内多次参与创新创业大赛并担任产品策划'])" class="md:mr-10 bg-white nb-border nb-shadow-green rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer hover:-translate-y-1 transition-transform">
+                            <div class="w-12 h-12 rounded-xl bg-popGreen text-ink nb-border-2 flex items-center justify-center shrink-0 text-xl">
+                                🎓
+                            </div>
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="bg-ink text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded">教育背景</span>
+                                    <span class="font-mono font-extrabold text-sm">2023.06</span>
+                                </div>
+                                <p class="font-bold text-sm sm:text-base">本科毕业于上海交通大学 · 电气工程</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:block"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 4: 我的个人作品 (MY WORKS) - Matching Screenshots 7 & 8
+        ================================================================= -->
+        <section id="tab-works" class="tab-panel hidden space-y-8">
+            <!-- Header -->
+            <div class="space-y-3">
+                <span class="inline-flex items-center gap-1.5 bg-ink text-white font-mono text-xs font-bold px-3 py-1 rounded-md">
+                    <span>✦</span> READING & BUILDING LAB
+                </span>
+                <h1 class="text-4xl sm:text-5xl font-black tracking-tight flex flex-wrap items-center gap-3">
+                    <span>The</span>
+                    <span class="inline-block bg-popGreen text-ink nb-border nb-shadow-sm px-4 py-1 -rotate-1">
+                        Works
+                    </span>
+                </h1>
+                <p class="text-sm sm:text-base font-bold text-ink/75">
+                    捣鼓乱七八糟稀奇古怪的产品、视频与数字实验，人类的大脑真神奇。
+                </p>
+            </div>
+
+            <!-- Search Bar + Category Filter Pills -->
+            <div class="space-y-4">
+                <div class="relative">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-ink">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="M20 20l-3.5-3.5"></path>
+                        </svg>
+                    </span>
+                    <input id="workSearchInput" oninput="filterWorks()" type="text" placeholder="搜索作品标题、技术标签或关键词..." class="w-full bg-white nb-border nb-shadow rounded-2xl pl-12 pr-4 py-3.5 text-sm font-bold placeholder:text-ink/40 focus:outline-none focus:bg-cream">
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="categoryFilters">
+                    <button onclick="setWorkCategory('all', this)" class="cat-btn active bg-ink text-white nb-border-2 px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">全部作品</button>
+                    <button onclick="setWorkCategory('product', this)" class="cat-btn bg-white hover:bg-popYellow nb-border-2 px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">产品 / Web应用</button>
+                    <button onclick="setWorkCategory('video', this)" class="cat-btn bg-white hover:bg-popPink nb-border-2 px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">视频代表作</button>
+                    <button onclick="setWorkCategory('article', this)" class="cat-btn bg-white hover:bg-popBlue hover:text-white nb-border-2 px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">随笔专栏</button>
+                </div>
+            </div>
+
+            <!-- Featured Horizontal Cards (Screenshot 8 Style) -->
+            <div id="horizontalWorksList" class="space-y-5">
+                <!-- Work Item H1 -->
+                <div class="work-item bg-white nb-border nb-shadow rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-12 nb-card-hover" data-category="product" data-title="BI 智能自助分析看板系统 数据可视化">
+                    <div class="sm:col-span-4 bg-popLightBlue border-b-[3px] sm:border-b-0 sm:border-r-[3px] border-ink p-5 flex flex-col justify-between min-h-[160px]">
+                        <span class="self-start bg-white nb-border-2 px-2.5 py-0.5 font-mono text-[10px] font-extrabold">SAAS · BI</span>
+                        <div class="font-black text-2xl tracking-tight text-ink">DataPulse BI</div>
+                        <div class="font-mono text-[11px] font-bold text-ink/70">Figma · React · SQL Engine</div>
+                    </div>
+                    <div class="sm:col-span-8 p-5 sm:p-6 flex items-center justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="bg-popPink text-white nb-border-2 px-2 py-0.5 text-[10px] font-bold">产品</span>
+                                <span class="font-mono text-xs text-ink/60 font-bold">📅 2025-02-18</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-black text-ink">零代码拖拽式企业 BI 决策看板</h3>
+                            <p class="text-xs sm:text-sm text-ink/75 font-medium">
+                                让业务人员无需写一行 SQL，通过自然语言与积木式图表组件秒级生成经营分析报告。
+                            </p>
+                        </div>
+                        <button onclick="openDetailModal('零代码拖拽式企业 BI 决策看板', '主导从需求挖掘、指标体系抽象到交互落地的全流程设计，支持多维下钻与一键导出汇报 PPT。', ['支持 18 种动态图表与自定义计算字段', '自然语言问数准确率达 91%', '已服务 20+ 中大型企业客户'])" class="w-11 h-11 rounded-full bg-white hover:bg-popYellow nb-border-2 nb-shadow-sm flex items-center justify-center shrink-0 transition-colors cursor-pointer">
+                            <span class="font-black text-lg">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Work Item H2 -->
+                <div class="work-item bg-white nb-border nb-shadow rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-12 nb-card-hover" data-category="article" data-title="我可有可无的网友 随笔 数字连接">
+                    <div class="sm:col-span-4 bg-popYellow border-b-[3px] sm:border-b-0 sm:border-r-[3px] border-ink p-5 flex flex-col justify-between min-h-[160px]">
+                        <span class="self-start bg-ink text-white px-2.5 py-0.5 font-mono text-[10px] font-extrabold">ESSAY #14</span>
+                        <div class="font-black text-2xl tracking-tight text-ink">Digital Soul</div>
+                        <div class="font-mono text-[11px] font-bold text-ink/70">阅读量 1.8w · 精选随笔</div>
+                    </div>
+                    <div class="sm:col-span-8 p-5 sm:p-6 flex items-center justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="bg-popPink text-white nb-border-2 px-2 py-0.5 text-[10px] font-bold">随笔</span>
+                                <span class="font-mono text-xs text-ink/60 font-bold">📅 2024-08-19</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-black text-ink">我可有可无的网友</h3>
+                            <p class="text-xs sm:text-sm text-ink/75 font-medium">
+                                关于那些在生命中出现又消失的数字连接，以及赛博世界里微妙而真诚的共鸣。
+                            </p>
+                        </div>
+                        <button onclick="openDetailModal('精选随笔：《我可有可无的网友》', '“我们总在深夜的评论区短暂交汇，交换几句彼此才懂的暗号，然后各自奔赴明天的早高峰。”', ['全网转发破 2,400 次', '收录于个人电子刊物《西门漫游指南》'])" class="w-11 h-11 rounded-full bg-white hover:bg-popYellow nb-border-2 nb-shadow-sm flex items-center justify-center shrink-0 transition-colors cursor-pointer">
+                            <span class="font-black text-lg">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Cards (Screenshot 7 Bilibili / Product Grid Style) -->
+            <div id="gridWorksList" class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+                <!-- Grid Card 1 -->
+                <div class="work-item bg-white nb-border nb-shadow rounded-2xl overflow-hidden flex flex-col justify-between nb-card-hover" data-category="video" data-title="有一个捧杀式领导是什么样的体验 职场 vlog">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-zinc-800 to-zinc-950 border-b-[3px] border-ink p-4 flex flex-col justify-between relative">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-popPink text-white font-mono text-[10px] font-extrabold px-2 py-0.5 rounded nb-border-2">BILIBILI</span>
+                                <span class="bg-black/80 text-white font-mono text-[10px] px-2 py-0.5 rounded">03:27</span>
+                            </div>
+                            <div class="text-center font-black text-2xl text-popYellow tracking-wider drop-shadow-[2px_2px_0px_#111]">
+                                「 真 · 棒 」
+                            </div>
+                            <div class="font-mono text-[10px] text-white/70 text-right">职场观察系列</div>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-black text-base leading-snug">有一个捧杀式领导是什么样的体验？</h4>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 pt-2 border-t-2 border-dashed border-ink/15 flex items-center justify-between">
+                        <div class="flex items-center gap-3 font-mono text-xs font-bold text-ink/70">
+                            <span>👁 5669</span>
+                            <span>♡ 328</span>
+                        </div>
+                        <button onclick="openDetailModal('视频代表作：有一个捧杀式领导是什么样的体验？', '用幽默吐槽的方式拆解职场中的“无效夸奖”与边界感建立，评论区引发大量打工人共鸣。', ['播放量：5,669 | 点赞：328', '标签：职场沟通 / 产品经理日常'])" class="w-8 h-8 rounded-full bg-popYellow nb-border-2 flex items-center justify-center font-black text-xs hover:scale-110 transition-transform cursor-pointer">
+                            ↗
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Card 2 -->
+                <div class="work-item bg-white nb-border nb-shadow rounded-2xl overflow-hidden flex flex-col justify-between nb-card-hover" data-category="video" data-title="vlog 吸取大学生的元气才能继续生存下去 浙大">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-sky-200 to-blue-300 border-b-[3px] border-ink p-4 flex flex-col justify-between relative">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-popPink text-white font-mono text-[10px] font-extrabold px-2 py-0.5 rounded nb-border-2">BILIBILI</span>
+                                <span class="bg-black/80 text-white font-mono text-[10px] px-2 py-0.5 rounded">02:28</span>
+                            </div>
+                            <div class="text-center font-black text-lg text-ink bg-white/90 nb-border-2 py-1.5 px-2 rounded-lg">
+                                浙大我来啦~(´▽`~)~
+                            </div>
+                            <div class="font-mono text-[10px] text-ink/70 text-right">周末漫游 VLOG</div>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-black text-base leading-snug">vlog. 吸取大学生的元气才能继续生存下去</h4>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 pt-2 border-t-2 border-dashed border-ink/15 flex items-center justify-between">
+                        <div class="flex items-center gap-3 font-mono text-xs font-bold text-ink/70">
+                            <span>👁 6291</span>
+                            <span>♡ 259</span>
+                        </div>
+                        <button onclick="openDetailModal('VLOG：吸取大学生的元气才能继续生存下去', '周末重返校园逛吃记录，对比工科生时期与现在做产品的不同心境。', ['播放量：6,291 | 点赞：259', '拍摄设备：Pocket 3 + 手机随手拍'])" class="w-8 h-8 rounded-full bg-popYellow nb-border-2 flex items-center justify-center font-black text-xs hover:scale-110 transition-transform cursor-pointer">
+                            ↗
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Card 3 -->
+                <div class="work-item bg-white nb-border nb-shadow rounded-2xl overflow-hidden flex flex-col justify-between nb-card-hover" data-category="product" data-title="25岁全年消费支出大盘点 记账工具 独立开发">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-amber-100 to-orange-200 border-b-[3px] border-ink p-4 flex flex-col justify-between relative">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-popGreen text-ink font-mono text-[10px] font-extrabold px-2 py-0.5 rounded nb-border-2">SIDE PROJECT</span>
+                                <span class="bg-black/80 text-white font-mono text-[10px] px-2 py-0.5 rounded">v1.2</span>
+                            </div>
+                            <div class="text-center font-black text-lg text-ink bg-popYellow nb-border-2 py-1.5 px-2 rounded-lg">
+                                2025 支出可视化盘点 💰
+                            </div>
+                            <div class="font-mono text-[10px] text-ink/70 text-right">Vibe Coding 作品</div>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-black text-base leading-snug">25岁纯牛马全年消费支出大盘点 & 记账模板</h4>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 pt-2 border-t-2 border-dashed border-ink/15 flex items-center justify-between">
+                        <div class="flex items-center gap-3 font-mono text-xs font-bold text-ink/70">
+                            <span>👁 2.2万</span>
+                            <span>♡ 605</span>
+                        </div>
+                        <button onclick="openDetailModal('2025 全年消费支出大盘点 & 自动分析模板', '结合年度账单拆解年轻人消费结构，并开源了一套自动归类账单的 Notion + 脚本模板。', ['全网播放 2.2 万+，模板领取超 800 份', '技术栈：Python 账单清洗 + 可视化看板'])" class="w-8 h-8 rounded-full bg-popYellow nb-border-2 flex items-center justify-center font-black text-xs hover:scale-110 transition-transform cursor-pointer">
+                            ↗
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 5: 我的账号 (MY ACCOUNTS / SOCIAL MATRIX)
+        ================================================================= -->
+        <section id="tab-accounts" class="tab-panel hidden space-y-8">
+            <div class="space-y-3">
+                <span class="inline-flex items-center gap-1.5 bg-ink text-white font-mono text-xs font-bold px-3 py-1 rounded-md">
+                    <span>📡</span> SOCIAL MATRIX & LINKS
+                </span>
+                <h1 class="text-4xl sm:text-5xl font-black tracking-tight flex flex-wrap items-center gap-3">
+                    <span>全网</span>
+                    <span class="inline-block bg-popPink text-white nb-border nb-shadow-sm px-4 py-1 rotate-1">
+                        我的账号
+                    </span>
+                </h1>
+                <p class="text-sm sm:text-base font-bold text-ink/75">
+                    欢迎在各个数字角落捕捉我！点击按钮可一键复制账号 ID，随时来找我唠嗑或合作。
+                </p>
+            </div>
+
+            <!-- Social Account Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Account 1: Bilibili -->
+                <div class="bg-white nb-border nb-shadow rounded-2xl p-5 flex flex-col justify-between space-y-4 nb-card-hover">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-popPink text-white nb-border-2 px-3 py-1 rounded-lg font-black text-xs">B站 · BILIBILI</span>
+                            <span class="font-mono text-xs font-bold text-ink/60">视频主阵地</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black">西门美月匈XD</h3>
+                            <p class="font-mono text-xs font-bold text-popPink mt-0.5">UID: 384920194</p>
+                        </div>
+                        <p class="text-xs text-ink/75 leading-relaxed font-medium">
+                            更新产品经理日常、AI 折腾实录、抽象生活 Vlog 与年度总结。
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t-2 border-dashed border-ink/15 flex items-center gap-2">
+                        <button onclick="copyHandle('西门美月匈XD (B站)', 'B站账号名')" class="flex-1 nb-btn bg-popYellow nb-border-2 py-2 rounded-xl text-xs font-black cursor-pointer">
+                            复制账号名
+                        </button>
+                        <button onclick="openDetailModal('B站主页：西门美月匈XD', '正在前往哔哩哔哩创作者空间，欢迎一键三连支持！', ['更新频率：周更 / 随缘爆肝', '代表栏目：《toB产品经理生存实录》'])" class="px-3 py-2 bg-white hover:bg-paper nb-border-2 rounded-xl text-xs font-black cursor-pointer">
+                            主页 ↗
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Account 2: Xiaohongshu -->
+                <div class="bg-white nb-border nb-shadow rounded-2xl p-5 flex flex-col justify-between space-y-4 nb-card-hover">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-[#FF2442] text-white nb-border-2 px-3 py-1 rounded-lg font-black text-xs">小红书 · RED</span>
+                            <span class="font-mono text-xs font-bold text-ink/60">图文碎片</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black">@西门造物局</h3>
+                            <p class="font-mono text-xs font-bold text-[#FF2442] mt-0.5">ID: ximen_lab</p>
+                        </div>
+                        <p class="text-xs text-ink/75 leading-relaxed font-medium">
+                            分享桌面好物、产品原型灵感、读书笔记与独居高精力死宅日常。
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t-2 border-dashed border-ink/15 flex items-center gap-2">
+                        <button onclick="copyHandle('ximen_lab', '小红书号')" class="flex-1 nb-btn bg-popYellow nb-border-2 py-2 rounded-xl text-xs font-black cursor-pointer">
+                            复制小红书号
+                        </button>
+                        <button onclick="openDetailModal('小红书：@西门造物局', '记录日常灵感切片与效率工具推荐，欢迎来评论区互动。', ['笔记方向：效率工具 / 读书卡片 / 审美收集'])" class="px-3 py-2 bg-white hover:bg-paper nb-border-2 rounded-xl text-xs font-black cursor-pointer">
+                            主页 ↗
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Account 3: GitHub -->
+                <div class="bg-white nb-border nb-shadow rounded-2xl p-5 flex flex-col justify-between space-y-4 nb-card-hover">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-ink text-white nb-border-2 px-3 py-1 rounded-lg font-mono font-bold text-xs">GITHUB</span>
+                            <span class="font-mono text-xs font-bold text-ink/60">代码仓库</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black font-mono">@xmmxovo</h3>
+                            <p class="font-mono text-xs font-bold text-ink/70 mt-0.5">github.com/xmmxovo</p>
+                        </div>
+                        <p class="text-xs text-ink/75 leading-relaxed font-medium">
+                            存放深夜 Vibe Coding 产出的开源小工具、脚本与个人网站源码。
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t-2 border-dashed border-ink/15 flex items-center gap-2">
+                        <button onclick="copyHandle('https://github.com/xmmxovo', 'GitHub 链接')" class="flex-1 nb-btn bg-popGreen nb-border-2 py-2 rounded-xl text-xs font-black cursor-pointer">
+                            复制 GitHub
+                        </button>
+                        <button onclick="openDetailModal('GitHub: @xmmxovo', '开源小玩具与自动化脚本仓库，欢迎提 Issue 或一起折腾！', ['主要语言：TypeScript / Python / HTML'])" class="px-3 py-2 bg-white hover:bg-paper nb-border-2 rounded-xl text-xs font-black cursor-pointer">
+                            仓库 ↗
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Account 4: Jike -->
+                <div class="bg-white nb-border nb-shadow rounded-2xl p-5 flex flex-col justify-between space-y-4 nb-card-hover">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-popYellow text-ink nb-border-2 px-3 py-1 rounded-lg font-black text-xs">即刻 · JIKE</span>
+                            <span class="font-mono text-xs font-bold text-ink/60">产品圈树洞</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black">西门美月匈</h3>
+                            <p class="font-mono text-xs font-bold text-ink/70 mt-0.5">圈子：产品经理 / 独立开发</p>
+                        </div>
+                        <p class="text-xs text-ink/75 leading-relaxed font-medium">
+                            高强度冲浪基地，记录一闪而过的产品脑洞与行业观察。
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t-2 border-dashed border-ink/15 flex items-center gap-2">
+                        <button onclick="copyHandle('西门美月匈', '即刻昵称')" class="flex-1 nb-btn bg-white hover:bg-popYellow nb-border-2 py-2 rounded-xl text-xs font-black cursor-pointer">
+                            复制即刻昵称
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Account 5: WeChat Official Account -->
+                <div class="bg-white nb-border nb-shadow rounded-2xl p-5 flex flex-col justify-between space-y-4 nb-card-hover">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-popGreen text-ink nb-border-2 px-3 py-1 rounded-lg font-black text-xs">公众号 · WECHAT</span>
+                            <span class="font-mono text-xs font-bold text-ink/60">深度长文</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black">西门漫游指南</h3>
+                            <p class="font-mono text-xs font-bold text-ink/70 mt-0.5">ID: ximen_guide</p>
+                        </div>
+                        <p class="text-xs text-ink/75 leading-relaxed font-medium">
+                            沉淀结构化思考、软件工程随笔与不定期更新的电子周刊。
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t-2 border-dashed border-ink/15 flex items-center gap-2">
+                        <button onclick="copyHandle('西门漫游指南', '公众号名称')" class="flex-1 nb-btn bg-white hover:bg-popGreen nb-border-2 py-2 rounded-xl text-xs font-black cursor-pointer">
+                            复制公众号
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Account 6: Email -->
+                <div class="bg-white nb-border nb-shadow rounded-2xl p-5 flex flex-col justify-between space-y-4 nb-card-hover">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-popBlue text-white nb-border-2 px-3 py-1 rounded-lg font-mono font-bold text-xs">EMAIL</span>
+                            <span class="font-mono text-xs font-bold text-ink/60">商务 / 交流</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black font-mono break-all">hi@xmmxovo.online</h3>
+                            <p class="font-mono text-xs font-bold text-popBlue mt-0.5">24h 内必回信</p>
+                        </div>
+                        <p class="text-xs text-ink/75 leading-relaxed font-medium">
+                            产品共创、内容合作或单纯想交个朋友，都欢迎随时发邮件！
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t-2 border-dashed border-ink/15 flex items-center gap-2">
+                        <button onclick="copyHandle('hi@xmmxovo.online', '邮箱地址')" class="flex-1 nb-btn bg-popBlue text-white nb-border-2 py-2 rounded-xl text-xs font-black cursor-pointer">
+                            复制邮箱地址
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 mt-8 border-t-2 border-dashed border-ink/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono font-bold text-ink/70">
+        <div>
+            © 2026 西门美月匈XD · CRAFTED WITH VIBE & CAFFEINE
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="switchTab('home')" class="hover:text-ink underline cursor-pointer">首页</button>
+            <button onclick="switchTab('about')" class="hover:text-ink underline cursor-pointer">关于我</button>
+            <button onclick="switchTab('experience')" class="hover:text-ink underline cursor-pointer">经历</button>
+            <button onclick="switchTab('works')" class="hover:text-ink underline cursor-pointer">作品</button>
+            <button onclick="switchTab('accounts')" class="hover:text-ink underline cursor-pointer">账号</button>
+        </div>
+    </footer>
+
+    <!-- ==================== DETAIL & CONTACT MODALS ==================== -->
+    <!-- Detail Modal -->
+    <div id="detailModal" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+        <div class="bg-white nb-border nb-shadow-lg rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-4 relative">
+            <div class="flex items-start justify-between gap-4">
+                <span class="bg-popYellow nb-border-2 px-3 py-0.5 font-mono text-xs font-extrabold rounded">DETAIL VIEW</span>
+                <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-paper hover:bg-popPink hover:text-white nb-border-2 font-black flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <h3 id="detailModalTitle" class="text-xl sm:text-2xl font-black text-ink">标题</h3>
+            <p id="detailModalDesc" class="text-sm text-ink/85 leading-relaxed font-medium">描述内容</p>
+            <ul id="detailModalBullets" class="space-y-2 pt-2 border-t-2 border-dashed border-ink/20 text-xs sm:text-sm font-bold text-ink"></ul>
+            <div class="pt-3 flex justify-end">
+                <button onclick="closeDetailModal()" class="nb-btn bg-ink text-white nb-border-2 px-5 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                    知道啦 ✓
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+        <div class="bg-cream nb-border nb-shadow-lg rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="bg-popPink text-white nb-border-2 px-3 py-0.5 font-mono text-xs font-extrabold rounded">SEND A SIGNAL</span>
+                <button onclick="closeContactModal()" class="w-8 h-8 rounded-full bg-white hover:bg-ink hover:text-white nb-border-2 font-black flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <h3 class="text-2xl font-black">给我发个电波信号 📡</h3>
+            <form onsubmit="handleQuickMessage(event)" class="space-y-3">
+                <div>
+                    <label class="block font-mono text-xs font-bold mb-1">你的称呼 / 联系方式</label>
+                    <input type="text" required placeholder="例如：来自B站的电子好友" class="w-full bg-white nb-border-2 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:bg-popYellow/20">
+                </div>
+                <div>
+                    <label class="block font-mono text-xs font-bold mb-1">想聊点什么？</label>
+                    <textarea rows="3" required placeholder="产品交流、合作邀约或者单纯打个招呼..." class="w-full bg-white nb-border-2 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:bg-popYellow/20"></textarea>
+                </div>
+                <button type="submit" class="w-full nb-btn bg-popGreen text-ink nb-border nb-shadow-sm py-3 rounded-xl font-black text-sm cursor-pointer">
+                    发射信号 🚀
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 translate-y-3">
+        <div class="bg-ink text-white nb-border-2 px-5 py-2.5 rounded-full shadow-lg font-mono text-xs font-bold flex items-center gap-2">
+            <span class="text-popGreen">✔</span>
+            <span id="toastText">已复制到剪贴板！</span>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all panels
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            // Reset nav buttons
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('border-transparent');
+            });
+
+            // Show target panel
+            const targetPanel = document.getElementById('tab-' + tabId);
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+            }
+
+            // Highlight target nav item
+            const targetBtn = document.getElementById('btn-' + tabId);
+            if (targetBtn) {
+                targetBtn.classList.add('active');
+                targetBtn.classList.remove('border-transparent');
+            }
+
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Works Search & Category Filtering
+        let currentWorkCategory = 'all';
+
+        function setWorkCategory(category, btnEl) {
+            currentWorkCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.classList.remove('active', 'bg-ink', 'text-white');
+                b.classList.add('bg-white');
+            });
+            btnEl.classList.remove('bg-white');
+            btnEl.classList.add('active', 'bg-ink', 'text-white');
+            filterWorks();
+        }
+
+        function filterWorks() {
+            const keyword = document.getElementById('workSearchInput').value.trim().toLowerCase();
+            const items = document.querySelectorAll('.work-item');
+
+            items.forEach(item => {
+                const cat = item.getAttribute('data-category');
+                const title = item.getAttribute('data-title').toLowerCase();
+                const matchesCat = (currentWorkCategory === 'all' || cat === currentWorkCategory);
+                const matchesText = (!keyword || title.includes(keyword));
+
+                if (matchesCat && matchesText) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Detail Modal Controls
+        function openDetailModal(title, desc, bullets = []) {
+            document.getElementById('detailModalTitle').innerText = title;
+            document.getElementById('detailModalDesc').innerText = desc;
+            const listEl = document.getElementById('detailModalBullets');
+            listEl.innerHTML = '';
+            bullets.forEach(b => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2';
+                li.innerHTML = `<span class="text-popPink font-black">✦</span><span>${b}</span>`;
+                listEl.appendChild(li);
+            });
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Contact Modal Controls
+        function openContactModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleQuickMessage(e) {
+            e.preventDefault();
+            closeContactModal();
+            e.target.reset();
+            showToast('电波信号已成功发射！我会尽快回复你 ✨');
+        }
+
+        // Clipboard Copy with Fallback (execCommand for iframe compatibility)
+        function copyHandle(text, label) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`已复制${label}：${text}`);
+            } catch (err) {
+                showToast(`账号信息：${text}`);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Toast Notification Helper
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            document.getElementById('toastText').innerText = msg;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2600);
+        }
+
+        // Close modals on backdrop click
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) closeDetailModal();
+        });
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) closeContactModal();
+        });
+    </script>
+</body>
+</html>
